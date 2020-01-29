@@ -1,2 +1,1 @@
-# libIPMeta Architecture
 

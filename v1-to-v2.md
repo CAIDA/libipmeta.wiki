@@ -11,9 +11,13 @@ A mask may be constructed using the values defined for the `ipmeta_provider_id_t
 
     uint32_t provmask = 0;
 
-    // NOTE THE '- 1' on each of these lines!
+    // v2.0 - 3.0 (NOTE THE '- 1' on each of these lines!):
     provmask |= (1 << (IPMETA_PROVIDER_MAXMIND - 1));
     provmask |= (1 << (IPMETA_PROVIDER_PFX2AS - 1));
+
+    // v3.1 or later:
+    provmask |= IPMETA_PROV_TO_MASK(IPMETA_PROVIDER_MAXMIND);
+    provmask |= IPMETA_PROV_TO_MASK(IPMETA_PROVIDER_PFX2AS);
 
 `ipmeta_lookup_single:` the biggest change is that this function no longer returns a single `ipmeta_record_t *`, as there can now be multiple providers that return a result for a single IPv4 address. Instead, this method now returns an integer to indicate how many results there were (or -1 if the lookup resulted in an error for some reason), and takes an `ipmeta_record_set_t *` as a parameter which will be modified to contain the results from all desired providers.
 
